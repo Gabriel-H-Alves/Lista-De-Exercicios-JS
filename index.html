@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Painel de Exercícios - Listas 01 a 05</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family:Inter, Arial, Helvetica, sans-serif;
+      background:#0f1113;
+      color:#e6eef2;
+      padding:20px;
+      display:flex;
+      justify-content:center;
+    }
+    .panel{
+      width:100%;
+      max-width:1100px;
+      background:linear-gradient(180deg,#0f1113 0%, #131416 100%);
+      border-radius:12px;
+      box-shadow:0 10px 30px rgba(2,6,23,0.7);
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    header{padding:20px 28px;background:#111214;border-bottom:1px solid rgba(255,255,255,0.03)}
+    header h1{font-size:20px;color:#cfeff6}
+    .tabs{display:flex;gap:0;background:#0f1113;border-bottom:1px solid rgba(255,255,255,0.03)}
+    .tab{flex:1;text-align:center;padding:12px 10px;cursor:pointer;color:#9fb1b6;font-weight:600;transition:all .18s ease;border-right:1px solid rgba(255,255,255,0.02);user-select:none}
+    .tab:last-child{border-right:none}
+    .tab.active{ background:#131516; color:#e6f7fa; box-shadow:inset 0 -4px 0 rgba(77,208,225,0.06) }
+    .content{ display:flex; gap:24px; padding:22px; align-items:flex-start; flex-wrap:wrap; }
+    .left{ flex:1 1 640px; min-width:360px; }
+    .right{ width:340px; min-width:260px; }
+    h2{ color:#7fe6ee; margin-bottom:12px }
+    .lista{ display:none; }
+    .lista.active{ display:block; }
+    ul{ list-style:none; display:flex; flex-direction:column; gap:10px; padding:0 }
+    li{ background:#0f1416; border:1px solid rgba(255,255,255,0.03); padding:12px; border-radius:8px; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+    .exercise-title{ font-size:14px; color:#dfeff2; flex:1; padding-right:12px }
+    .exercise-btn{ background:#1f2a2c; border:1px solid rgba(255,255,255,0.03); color:#dff7fb; padding:8px 12px; border-radius:8px; cursor:pointer; font-weight:700; transition:all .14s ease; min-width:110px; text-align:center; }
+    .exercise-btn:hover{ transform:translateY(-3px); box-shadow:0 6px 18px rgba(0,0,0,0.5) }
+    .card{ background:#0e1314; border-radius:10px; padding:14px; border:1px solid rgba(255,255,255,0.02); box-shadow:0 6px 20px rgba(2,6,23,0.6); }
+    .card h3{ margin-bottom:8px; color:#cfeff6 }
+    #result-box{ background:linear-gradient(180deg,#081014 0%, #0c1617 100%); border-radius:8px; min-height:140px; padding:12px; color:#dff7fb; font-family:monospace; white-space:pre-wrap; overflow:auto; border:1px solid rgba(255,255,255,0.02); }
+    @media (max-width:920px){ .content{ flex-direction:column; } .right{ width:100% } }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <header><h1>Painel Interativo de Exercícios — Listas 01 a 05</h1></header>
+
+    <div class="tabs">
+      <div class="tab active" data-list="l1">Lista 01 — Aritmética</div>
+      <div class="tab" data-list="l2">Lista 02 — Decisão</div>
+      <div class="tab" data-list="l3">Lista 03 — While</div>
+      <div class="tab" data-list="l4">Lista 04 — Do/While</div>
+      <div class="tab" data-list="l5">Lista 05 — For</div>
+    </div>
+
+    <div class="content">
+      <div class="left">
+        <!-- LISTA 01 -->
+        <div id="l1" class="lista active">
+          <h2>Lista 01 — Operadores Aritméticos</h2>
+          <ul>
+            <li><div class="exercise-title">1) Solicitar nome e exibir saudação</div><button class="exercise-btn" onclick="ex1_saudacao()">Executar</button></li>
+            <li><div class="exercise-title">2) Somar dois números</div><button class="exercise-btn" onclick="ex2_soma()">Executar</button></li>
+            <li><div class="exercise-title">3) Subtrair dois números</div><button class="exercise-btn" onclick="ex3_subtracao()">Executar</button></li>
+            <li><div class="exercise-title">4) Multiplicar dois números</div><button class="exercise-btn" onclick="ex4_multiplicacao()">Executar</button></li>
+            <li><div class="exercise-title">5) Dividir dois números</div><button class="exercise-btn" onclick="ex5_divisao()">Executar</button></li>
+            <li><div class="exercise-title">6) Sucessor de um número</div><button class="exercise-btn" onclick="ex6_sucessor()">Executar</button></li>
+            <li><div class="exercise-title">7) Antecessor de um número</div><button class="exercise-btn" onclick="ex7_antecessor()">Executar</button></li>
+            <li><div class="exercise-title">8) Área de retângulo (base × altura)</div><button class="exercise-btn" onclick="ex8_area_retangulo()">Executar</button></li>
+            <li><div class="exercise-title">9) Área de triângulo (base × altura / 2)</div><button class="exercise-btn" onclick="ex9_area_triangulo()">Executar</button></li>
+            <li><div class="exercise-title">10) Área de quadrado (lado²)</div><button class="exercise-btn" onclick="ex10_area_quadrado()">Executar</button></li>
+            <li><div class="exercise-title">11) Área de círculo (π × r²)</div><button class="exercise-btn" onclick="ex11_area_circulo()">Executar</button></li>
+            <li><div class="exercise-title">12) Média aritmética de 3 notas</div><button class="exercise-btn" onclick="ex12_media_tres_notas()">Executar</button></li>
+            <li><div class="exercise-title">13) Dobro de um inteiro</div><button class="exercise-btn" onclick="ex13_dobro()">Executar</button></li>
+            <li><div class="exercise-title">14) Parte inteira de um real</div><button class="exercise-btn" onclick="ex14_parte_inteira()">Executar</button></li>
+            <li><div class="exercise-title">15) IMC (peso / altura²)</div><button class="exercise-btn" onclick="ex15_imc()">Executar</button></li>
+            <li><div class="exercise-title">16) Preço com 10% de desconto</div><button class="exercise-btn" onclick="ex16_desconto_produto()">Executar</button></li>
+            <li><div class="exercise-title">17) Média das idades de 3 pessoas</div><button class="exercise-btn" onclick="ex17_media_idades_tres()">Executar</button></li>
+            <li><div class="exercise-title">18) Converter metros → cm / mm</div><button class="exercise-btn" onclick="ex18_metros_para_cm_mm()">Executar</button></li>
+            <li><div class="exercise-title">19) Hipotenusa (catetos a e b)</div><button class="exercise-btn" onclick="ex19_hipotenusa()">Executar</button></li>
+          </ul>
+        </div>
+
+        <!-- LISTA 02 -->
+        <div id="l2" class="lista">
+          <h2>Lista 02 — Estruturas de Decisão</h2>
+          <ul>
+            <li><div class="exercise-title">1) Maior ou menor de idade</div><button class="exercise-btn" onclick="l2_ex1()">Executar</button></li>
+            <li><div class="exercise-title">2) Quem é mais velho (entre 2)</div><button class="exercise-btn" onclick="l2_ex2()">Executar</button></li>
+            <li><div class="exercise-title">3) Positivo, negativo ou zero</div><button class="exercise-btn" onclick="l2_ex3()">Executar</button></li>
+            <li><div class="exercise-title">4) Criança / Adolescente / Adulto / Idoso</div><button class="exercise-btn" onclick="l2_ex4()">Executar</button></li>
+            <li><div class="exercise-title">5) Exibir maior entre 2 inteiros</div><button class="exercise-btn" onclick="l2_ex5()">Executar</button></li>
+            <li><div class="exercise-title">6) Média de 3 notas → aprovado/reprovado</div><button class="exercise-btn" onclick="l2_ex6()">Executar</button></li>
+            <li><div class="exercise-title">7) Par ou ímpar</div><button class="exercise-btn" onclick="l2_ex7()">Executar</button></li>
+            <li><div class="exercise-title">8) Bônus sobre salário</div><button class="exercise-btn" onclick="l2_ex8()">Executar</button></li>
+            <li><div class="exercise-title">9) Dias do mês (meses válidos)</div><button class="exercise-btn" onclick="l2_ex9()">Executar</button></li>
+            <li><div class="exercise-title">10) Ordenar 3 inteiros (crescente)</div><button class="exercise-btn" onclick="l2_ex10()">Executar</button></li>
+            <li><div class="exercise-title">11) Reprovado por falta (>15)</div><button class="exercise-btn" onclick="l2_ex11()">Executar</button></li>
+            <li><div class="exercise-title">12) Código + quantidade → total</div><button class="exercise-btn" onclick="l2_ex12()">Executar</button></li>
+            <li><div class="exercise-title">13) Aposentadoria por idade e sexo</div><button class="exercise-btn" onclick="l2_ex13()">Executar</button></li>
+            <li><div class="exercise-title">14) IMC + classificação</div><button class="exercise-btn" onclick="l2_ex14()">Executar</button></li>
+            <li><div class="exercise-title">15) Situação aluno por nota (>=7)</div><button class="exercise-btn" onclick="l2_ex15()">Executar</button></li>
+            <li><div class="exercise-title">16) Maçãs: preço variável por quantidade</div><button class="exercise-btn" onclick="l2_ex16()">Executar</button></li>
+            <li><div class="exercise-title">17) Quantos salários mínimos</div><button class="exercise-btn" onclick="l2_ex17()">Executar</button></li>
+            <li><div class="exercise-title">18) Saudação por turno (M/V)</div><button class="exercise-btn" onclick="l2_ex18()">Executar</button></li>
+            <li><div class="exercise-title">19) Pode votar? (obrigatório/facultativo)</div><button class="exercise-btn" onclick="l2_ex19()">Executar</button></li>
+            <li><div class="exercise-title">20) Média de 3 números → aprovado/reprovado</div><button class="exercise-btn" onclick="l2_ex20()">Executar</button></li>
+          </ul>
+        </div>
+
+        <!-- LISTA 03 -->
+        <div id="l3" class="lista">
+          <h2>Lista 03 — Estruturas de Repetição (while)</h2>
+          <ul>
+            <li><div class="exercise-title">1) Exibir números de 1 a 10 (while)</div><button class="exercise-btn" onclick="l3_ex1()">Executar</button></li>
+            <li><div class="exercise-title">2) Soma dos números 1 a 100 (while)</div><button class="exercise-btn" onclick="l3_ex2()">Executar</button></li>
+            <li><div class="exercise-title">3) Números pares de 1 a 50 (while)</div><button class="exercise-btn" onclick="l3_ex3()">Executar</button></li>
+            <li><div class="exercise-title">4) Ler 5 números e exibir média (while)</div><button class="exercise-btn" onclick="l3_ex4()">Executar</button></li>
+            <li><div class="exercise-title">5) Tabuada até 10 (while)</div><button class="exercise-btn" onclick="l3_ex5()">Executar</button></li>
+            <li><div class="exercise-title">6) Divisores de N (while)</div><button class="exercise-btn" onclick="l3_ex6()">Executar</button></li>
+            <li><div class="exercise-title">7) Verificar se é primo (while)</div><button class="exercise-btn" onclick="l3_ex7()">Executar</button></li>
+            <li><div class="exercise-title">8) Fibonacci até N (while)</div><button class="exercise-btn" onclick="l3_ex8()">Executar</button></li>
+            <li><div class="exercise-title">9) Ler 5 pessoas e média de idades (while)</div><button class="exercise-btn" onclick="l3_ex9()">Executar</button></li>
+            <li><div class="exercise-title">10) Primeiros 20 Fibonacci (while)</div><button class="exercise-btn" onclick="l3_ex10()">Executar</button></li>
+            <li><div class="exercise-title">11) Soma dos pares até N (while)</div><button class="exercise-btn" onclick="l3_ex11()">Executar</button></li>
+            <li><div class="exercise-title">12) Ímpares de 1 a 50 (while)</div><button class="exercise-btn" onclick="l3_ex12()">Executar</button></li>
+            <li><div class="exercise-title">13) Exibir dígitos separados (while)</div><button class="exercise-btn" onclick="l3_ex13()">Executar</button></li>
+            <li><div class="exercise-title">14) Fatorial (while)</div><button class="exercise-btn" onclick="l3_ex14()">Executar</button></li>
+            <li><div class="exercise-title">15) Ler pessoas até 'fim' e média (while)</div><button class="exercise-btn" onclick="l3_ex15()">Executar</button></li>
+          </ul>
+        </div>
+
+        <!-- LISTA 04 -->
+        <div id="l4" class="lista">
+          <h2>Lista 04 — Estruturas de Repetição (do/while)</h2>
+          <ul>
+            <li><div class="exercise-title">1) Exibir números de 1 a 20 (do/while)</div><button class="exercise-btn" onclick="l4_ex1()">Executar</button></li>
+            <li><div class="exercise-title">2) Números pares até 50 (do/while)</div><button class="exercise-btn" onclick="l4_ex2()">Executar</button></li>
+            <li><div class="exercise-title">3) Tabuada (1 a 10) usando do/while</div><button class="exercise-btn" onclick="l4_ex3()">Executar</button></li>
+            <li><div class="exercise-title">4) Soma 1 a 100 (do/while)</div><button class="exercise-btn" onclick="l4_ex4()">Executar</button></li>
+            <li><div class="exercise-title">5) Soma pares 1 a 200 (do/while)</div><button class="exercise-btn" onclick="l4_ex5()">Executar</button></li>
+            <li><div class="exercise-title">6) Maior e menor de 10 números</div><button class="exercise-btn" onclick="l4_ex6()">Executar</button></li>
+            <li><div class="exercise-title">7) Média de 5 números</div><button class="exercise-btn" onclick="l4_ex7()">Executar</button></li>
+            <li><div class="exercise-title">8) Fibonacci - 10 termos</div><button class="exercise-btn" onclick="l4_ex8()">Executar</button></li>
+            <li><div class="exercise-title">9) Mostrar 1 até N</div><button class="exercise-btn" onclick="l4_ex9()">Executar</button></li>
+            <li><div class="exercise-title">10) Ímpares entre 100 e 200</div><button class="exercise-btn" onclick="l4_ex10()">Executar</button></li>
+            <li><div class="exercise-title">11) Ler 10 idades e contar maiores</div><button class="exercise-btn" onclick="l4_ex11()">Executar</button></li>
+            <li><div class="exercise-title">12) Fatorial (do/while)</div><button class="exercise-btn" onclick="l4_ex12()">Executar</button></li>
+            <li><div class="exercise-title">13) Soma dos múltiplos de 3 até N</div><button class="exercise-btn" onclick="l4_ex13()">Executar</button></li>
+            <li><div class="exercise-title">14) Ler 5 nomes e exibir invertido</div><button class="exercise-btn" onclick="l4_ex14()">Executar</button></li>
+            <li><div class="exercise-title">15) Triângulo de asteriscos</div><button class="exercise-btn" onclick="l4_ex15()">Executar</button></li>
+          </ul>
+        </div>
+
+        <!-- LISTA 05 -->
+        <div id="l5" class="lista">
+          <h2>Lista 05 — Estruturas de Repetição (for)</h2>
+          <ul>
+            <li><div class="exercise-title">1) Exibir números de 1 a 20 (for)</div><button class="exercise-btn" onclick="l5_ex1()">Executar</button></li>
+            <li><div class="exercise-title">2) Números pares até 50 (for)</div><button class="exercise-btn" onclick="l5_ex2()">Executar</button></li>
+            <li><div class="exercise-title">3) Tabuada (1 a 10) for</div><button class="exercise-btn" onclick="l5_ex3()">Executar</button></li>
+            <li><div class="exercise-title">4) Soma 1 a 100 (for)</div><button class="exercise-btn" onclick="l5_ex4()">Executar</button></li>
+            <li><div class="exercise-title">5) Soma pares 1 a 200 (for)</div><button class="exercise-btn" onclick="l5_ex5()">Executar</button></li>
+            <li><div class="exercise-title">6) Maior e menor de 10 números (for)</div><button class="exercise-btn" onclick="l5_ex6()">Executar</button></li>
+            <li><div class="exercise-title">7) Média de 5 números (for)</div><button class="exercise-btn" onclick="l5_ex7()">Executar</button></li>
+            <li><div class="exercise-title">8) Fibonacci - 10 termos (for)</div><button class="exercise-btn" onclick="l5_ex8()">Executar</button></li>
+            <li><div class="exercise-title">9) Mostrar 1 até N (for)</div><button class="exercise-btn" onclick="l5_ex9()">Executar</button></li>
+            <li><div class="exercise-title">10) Ímpares entre 100 e 200 (for)</div><button class="exercise-btn" onclick="l5_ex10()">Executar</button></li>
+            <li><div class="exercise-title">11) Ler 10 idades e contar maiores (for)</div><button class="exercise-btn" onclick="l5_ex11()">Executar</button></li>
+            <li><div class="exercise-title">12) Fatorial (for)</div><button class="exercise-btn" onclick="l5_ex12()">Executar</button></li>
+            <li><div class="exercise-title">13) Soma múltiplos de 3 até N (for)</div><button class="exercise-btn" onclick="l5_ex13()">Executar</button></li>
+            <li><div class="exercise-title">14) Ler 5 nomes e exibir invertido (for)</div><button class="exercise-btn" onclick="l5_ex14()">Executar</button></li>
+            <li><div class="exercise-title">15) Triângulo de asteriscos (for)</div><button class="exercise-btn" onclick="l5_ex15()">Executar</button></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Right column: Result box -->
+      <div class="right">
+        <div class="card">
+          <h3>Resultado</h3>
+          <div id="result-box">Clique em um exercício e o resultado aparecerá aqui.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Tabs behavior
+    const tabs = document.querySelectorAll('.tab');
+    const listas = document.querySelectorAll('.lista');
+    const resultBox = document.getElementById('result-box');
+
+    tabs.forEach(t => {
+      t.addEventListener('click', () => {
+        tabs.forEach(x => x.classList.remove('active'));
+        listas.forEach(l => l.classList.remove('active'));
+        t.classList.add('active');
+        document.getElementById(t.dataset.list).classList.add('active');
+        resultBox.textContent = 'Clique em um exercício e o resultado aparecerá aqui.';
+      });
+    });
+
+    function showResult(text){
+      resultBox.textContent = (text === undefined || text === null || text === '') ? '(sem saída)' : String(text);
+    }
+
+    /* ============================
+       LISTA 01 — Funções descritivas
+       ============================ */
+    function ex1_saudacao(){ const nome = prompt('Digite seu nome:'); showResult(`Olá, ${nome}! Seja bem-vindo(a)!`); }
+    function ex2_soma(){ const a = Number(prompt('Digite o primeiro número:')); const b = Number(prompt('Digite o segundo número:')); showResult(`Soma: ${a + b}`); }
+    function ex3_subtracao(){ const a = Number(prompt('Digite o primeiro número:')); const b = Number(prompt('Digite o segundo número:')); showResult(`Subtração: ${a - b}`); }
+    function ex4_multiplicacao(){ const a = Number(prompt('Digite o primeiro número:')); const b = Number(prompt('Digite o segundo número:')); showResult(`Multiplicação: ${a * b}`); }
+    function ex5_divisao(){ const a = Number(prompt('Digite o numerador:')); const b = Number(prompt('Digite o denominador:')); if (b===0) showResult('Erro: divisão por zero.'); else showResult(`Divisão: ${(a / b)}`); }
+    function ex6_sucessor(){ const n = Number(prompt('Digite um número:')); showResult(`Sucessor: ${n + 1}`); }
+    function ex7_antecessor(){ const n = Number(prompt('Digite um número:')); showResult(`Antecessor: ${n - 1}`); }
+    function ex8_area_retangulo(){ const base = Number(prompt('Base:')); const altura = Number(prompt('Altura:')); showResult(`Área do retângulo: ${(base*altura).toFixed(2)}`); }
+    function ex9_area_triangulo(){ const base = Number(prompt('Base:')); const altura = Number(prompt('Altura:')); showResult(`Área do triângulo: ${((base*altura)/2).toFixed(2)}`); }
+    function ex10_area_quadrado(){ const lado = Number(prompt('Lado:')); showResult(`Área do quadrado: ${(lado*lado).toFixed(2)}`); }
+    function ex11_area_circulo(){ const r = Number(prompt('Raio:')); const area = Math.PI * r * r; showResult(`Área do círculo: ${area.toFixed(2)}`); }
+    function ex12_media_tres_notas(){ const n1 = Number(prompt('Nota 1:')); const n2 = Number(prompt('Nota 2:')); const n3 = Number(prompt('Nota 3:')); showResult(`Média: ${((n1+n2+n3)/3).toFixed(2)}`); }
+    function ex13_dobro(){ const n = Number(prompt('Número inteiro:')); showResult(`Dobro: ${n*2}`); }
+    function ex14_parte_inteira(){ const n = Number(prompt('Número real:')); showResult(`Parte inteira: ${Math.trunc(n)}`); }
+    function ex15_imc(){ const peso = Number(prompt('Peso (kg):')); const altura = Number(prompt('Altura (m):')); if (altura <= 0) { showResult('Altura inválida'); return; } const imc = peso / (altura*altura); showResult(`IMC: ${imc.toFixed(2)}`); }
+    function ex16_desconto_produto(){ const nome = prompt('Nome do produto:'); const preco = Number(prompt('Preço:')); showResult(`Produto: ${nome}\nPreço com 10% desconto: R$ ${(preco*0.9).toFixed(2)}`); }
+    function ex17_media_idades_tres(){ const i1 = Number(prompt('Idade 1:')); const i2 = Number(prompt('Idade 2:')); const i3 = Number(prompt('Idade 3:')); showResult(`Média: ${((i1+i2+i3)/3).toFixed(2)}`); }
+    function ex18_metros_para_cm_mm(){ const m = Number(prompt('Metros:')); showResult(`${m} m = ${m*100} cm = ${m*1000} mm`); }
+    function ex19_hipotenusa(){ const a = Number(prompt('Cateto A:')); const b = Number(prompt('Cateto B:')); showResult(`Hipotenusa: ${Math.sqrt(a*a + b*b).toFixed(2)}`); }
+
+    /* ============================
+       LISTA 02 — Decisão (1..20)
+       ============================ */
+    function l2_ex1(){ const idade=Number(prompt('Idade:')); showResult(idade>=18?'Maior de idade':'Menor de idade'); }
+    function l2_ex2(){ const n1=prompt('Nome 1:'), i1=Number(prompt('Idade 1:')); const n2=prompt('Nome 2:'), i2=Number(prompt('Idade 2:')); showResult(i1>i2?`${n1} é mais velho(a)`:i2>i1?`${n2} é mais velho(a)`:'Mesma idade'); }
+    function l2_ex3(){ const n=Number(prompt('Número:')); showResult(n>0?'Positivo':n<0?'Negativo':'Zero'); }
+    function l2_ex4(){ const i=Number(prompt('Idade:')); showResult(i<12?'Criança':i<18?'Adolescente':i<60?'Adulto':'Idoso'); }
+    function l2_ex5(){ const a=Number(prompt('Num1:')), b=Number(prompt('Num2:')); showResult(`Maior: ${Math.max(a,b)}`); }
+    function l2_ex6(){ const a=Number(prompt('Nota1:')), b=Number(prompt('Nota2:')), c=Number(prompt('Nota3:')); const m=(a+b+c)/3; showResult(m>=7?`Aprovado (Média: ${m.toFixed(2)})`:`Reprovado (Média: ${m.toFixed(2)})`); }
+    function l2_ex7(){ const n=Math.trunc(Number(prompt('Inteiro:'))); showResult(n%2===0?'Par':'Ímpar'); }
+    function l2_ex8(){ const s=Number(prompt('Salário:')); showResult(`Bônus: R$ ${(s>2000?s*0.1:s*0.05).toFixed(2)}`); }
+    function l2_ex9(){ const mes=prompt('Mês:').toLowerCase(); const m={janeiro:31,fevereiro:28,março:31,abril:30,maio:31,junho:30,julho:31,agosto:31,setembro:30,outubro:31,novembro:30,dezembro:31}; showResult(m[mes]?`${mes[0].toUpperCase()+mes.slice(1)} tem ${m[mes]} dias`:'Mês inválido'); }
+    function l2_ex10(){ const a=Number(prompt('N1:')), b=Number(prompt('N2:')), c=Number(prompt('N3:')); showResult([a,b,c].sort((x,y)=>x-y).join(', ')); }
+    function l2_ex11(){ const f=Number(prompt('Faltas:')); showResult(f>15?'Reprovado por falta':'Situação regular'); }
+    function l2_ex12(){ const cod=Number(prompt('Código (1-3):')); const qtd=Number(prompt('Quantidade:')); const prec={1:5.0,2:7.5,3:12.0}; showResult(prec[cod]?`Total: R$ ${(prec[cod]*qtd).toFixed(2)}`:'Código inválido'); }
+    function l2_ex13(){ const id=Number(prompt('Idade:')); const s=prompt('Sexo (M/F):').toUpperCase(); showResult((s==='M'&&id>=65)||(s==='F'&&id>=60)?'Pode se aposentar':'Não pode aposentar'); }
+    function l2_ex14(){ const p=Number(prompt('Peso:')); const h=Number(prompt('Altura:')); if(h<=0){showResult('Altura inválida');return;} const imc=p/(h*h); let cl=''; if(imc<18.5)cl='Abaixo do peso'; else if(imc<25)cl='Peso normal'; else if(imc<30)cl='Sobrepeso'; else cl='Obesidade'; showResult(`IMC: ${imc.toFixed(2)} - ${cl}`); }
+    function l2_ex15(){ const nome=prompt('Nome do aluno:'); const nota=Number(prompt('Nota:')); showResult(nota>=7?`${nome} - Aprovado`:`${nome} - Em recuperação`); }
+    function l2_ex16(){ const q=Number(prompt('Quantidade de maçãs:')); const pr=q>=12?0.40:0.50; showResult(`Total: R$ ${(q*pr).toFixed(2)}`); }
+    function l2_ex17(){ const sm=Number(prompt('Salário mínimo:')); const s=Number(prompt('Salário:')); if(sm<=0){showResult('Salário mínimo inválido');return;} showResult(`Recebe ${(s/sm).toFixed(2)} salários mínimos`); }
+    function l2_ex18(){ const nome=prompt('Nome:'), t=prompt('Turno (M/V):').toUpperCase(); showResult(t==='M'?`Bom dia, ${nome}`:t==='V'?`Boa tarde, ${nome}`:'Turno inválido'); }
+    function l2_ex19(){ const id=Number(prompt('Idade:')); showResult(id<16?'Não vota':(id>=16&&id<18)||id>70?'Voto facultativo':'Voto obrigatório'); }
+    function l2_ex20(){ const a=Number(prompt('N1:')), b=Number(prompt('N2:')), c=Number(prompt('N3:')); const m=(a+b+c)/3; showResult(m>=7?`Aprovado (Média: ${m.toFixed(2)})`:`Reprovado (Média: ${m.toFixed(2)})`); }
+
+    /* ============================
+       LISTA 03 — While (1..15)
+       ============================ */
+    function l3_ex1(){ let i=1, out=''; while(i<=10){ out += i + (i<10?', ':''); i++; } showResult(out); }
+    function l3_ex2(){ let i=1,s=0; while(i<=100){ s+=i; i++; } showResult(`Soma 1..100 = ${s}`); }
+    function l3_ex3(){ let i=1,out=''; while(i<=50){ if(i%2===0) out+=i+' '; i++; } showResult(out); }
+    function l3_ex4(){ let i=1,s=0; while(i<=5){ s+=Number(prompt(`Digite o ${i}º número:`)); i++; } showResult(`Média = ${(s/5).toFixed(2)}`); }
+    function l3_ex5(){ const n=Number(prompt('Número para tabuada:')); let i=1,out=''; while(i<=10){ out+=`${n} x ${i} = ${n*i}\n`; i++; } showResult(out); }
+    function l3_ex6(){ const n=Math.abs(Number(prompt('Inteiro positivo:'))); let i=1,out=''; while(i<=n){ if(n%i===0) out+=i+' '; i++; } showResult(out); }
+    function l3_ex7(){ const n=Number(prompt('Inteiro:')); if(n<=1){showResult('Não é primo'); return;} let i=2, primo=true; while(i<=Math.sqrt(n)){ if(n%i===0){primo=false;break;} i++; } showResult(primo?'É primo':'Não é primo'); }
+    function l3_ex8(){ const limit=Number(prompt('Fibonacci até valor (ex:100):')); let a=0,b=1,out=''; while(a<=limit){ out+=a+' '; const t=a+b; a=b; b=t; } showResult(out); }
+    function l3_ex9(){ let i=1,s=0; while(i<=5){ const nome=prompt(`Nome pessoa ${i}:`); const idade=Number(prompt(`Idade de ${nome}:`)); s+=idade; i++; } showResult(`Média = ${(s/5).toFixed(2)}`); }
+    function l3_ex10(){ let a=0,b=1,cnt=1,out=''; while(cnt<=20){ out += a + (cnt<20? ', ':''); const t=a+b; a=b; b=t; cnt++; } showResult(out); }
+    function l3_ex11(){ const n=Number(prompt('N:')); let i=1,s=0; while(i<=n){ if(i%2===0) s+=i; i++; } showResult(`Soma pares até ${n} = ${s}`); }
+    function l3_ex12(){ let i=1,out=''; while(i<=50){ if(i%2!==0) out+=i+' '; i++; } showResult(out); }
+    function l3_ex13(){ let s=prompt('Digite um número:').trim(), i=0,out=''; while(i<s.length){ out += s[i] + (i<s.length-1?' ':''); i++; } showResult(out); }
+    function l3_ex14(){ let n=Number(prompt('Número para fatorial:')); if(n<0){showResult('Fatorial não definido para negativos');return;} let f=1,i=n; while(i>1){ f*=i; i--; } showResult(`${n}! = ${f}`); }
+    function l3_ex15(){ let soma=0,count=0; while(true){ const nome=prompt("Nome (digite 'fim' para parar):"); if(!nome) continue; if(nome.toLowerCase()==='fim') break; const idade=Number(prompt(`Idade de ${nome}:`)); soma+=idade; count++; } if(count===0) showResult('Nenhuma pessoa registrada'); else showResult(`Média das idades = ${(soma/count).toFixed(2)}`); }
+
+    /* ============================
+       LISTA 04 — do/while (1..15)
+       ============================ */
+    function l4_ex1(){
+      let i=1,out='';
+      do{ out += i + (i<20?' ':''); i++; } while(i<=20);
+      showResult(out);
+    }
+    function l4_ex2(){
+      let i=1,out='';
+      do{ if(i%2===0) out += i + ' '; i++; } while(i<=50);
+      showResult(out);
+    }
+    function l4_ex3(){
+      const n=Number(prompt('Digite um número para tabuada:'));
+      let i=1,out='';
+      do{ out += `${n} x ${i} = ${n*i}\n`; i++; } while(i<=10);
+      showResult(out);
+    }
+    function l4_ex4(){
+      let i=1,s=0;
+      do{ s+=i; i++; } while(i<=100);
+      showResult(`Soma 1..100 = ${s}`);
+    }
+    function l4_ex5(){
+      let i=1,s=0;
+      do{ if(i%2===0) s+=i; i++; } while(i<=200);
+      showResult(`Soma pares 1..200 = ${s}`);
+    }
+    function l4_ex6(){
+      let i=0, maior = -Infinity, menor = Infinity;
+      do{
+        const n = Number(prompt(`Digite o ${i+1}º inteiro (10 no total):`));
+        if (!Number.isNaN(n)){ if(n>maior) maior=n; if(n<menor) menor=n; }
+        i++;
+      } while(i<10);
+      showResult(`Maior: ${maior}\nMenor: ${menor}`);
+    }
+    function l4_ex7(){
+      let i=0,s=0;
+      do{
+        s += Number(prompt(`Digite o ${i+1}º número (5 no total):`));
+        i++;
+      } while(i<5);
+      showResult(`Média = ${(s/5).toFixed(2)}`);
+    }
+    function l4_ex8(){
+      let a=0,b=1,i=1,out='';
+      do{
+        out += a + (i<10? ', ':'');
+        const t = a+b; a=b; b=t; i++;
+      } while(i<=10);
+      showResult(out);
+    }
+    function l4_ex9(){
+      const N = Math.max(0, Math.trunc(Number(prompt('Mostrar de 1 até N. Digite N:'))));
+      let i=1,out='';
+      if(N<1){ showResult('(nenhum)'); return; }
+      do{ out += i + (i<N? ', ':''); i++; } while(i<=N);
+      showResult(out);
+    }
+    function l4_ex10(){
+      let i=100,out='';
+      do{ if(i%2!==0) out += i + ' '; i++; } while(i<=200);
+      showResult(out);
+    }
+    function l4_ex11(){
+      let i=0, maiores=0;
+      do{
+        const idade = Number(prompt(`Digite a ${i+1}ª idade (10 no total):`));
+        if(idade >= 18) maiores++;
+        i++;
+      } while(i<10);
+      showResult(`Quantidade maiores de idade: ${maiores}`);
+    }
+    function l4_ex12(){
+      let n = Math.trunc(Number(prompt('Digite um inteiro para fatorial:')));
+      if(n < 0){ showResult('Fatorial não definido para negativos'); return; }
+      let f=1;
+      if(n === 0) { showResult('0! = 1'); return; }
+      let i = n;
+      do{ f *= i; i--; } while(i>1);
+      showResult(`${n}! = ${f}`);
+    }
+    function l4_ex13(){
+      const N = Math.max(0, Math.trunc(Number(prompt('Somar múltiplos de 3 até N. Digite N:'))));
+      let i=1, soma=0;
+      do{ if(i%3===0) soma += i; i++; } while(i<=N);
+      showResult(`Soma dos múltiplos de 3 até ${N} = ${soma}`);
+    }
+    function l4_ex14(){
+      const nomes = [];
+      let i = 0;
+      do{
+        const nome = prompt(`Digite o ${i+1}º nome (5 no total):`);
+        nomes.push(nome);
+        i++;
+      } while(i<5);
+      showResult(`Invertido:\n${nomes.reverse().join('\n')}`);
+    }
+    function l4_ex15(){
+      const linhas = Math.max(0, Math.trunc(Number(prompt('Altura do triângulo (n linhas):'))));
+      let out = '';
+      let i = 1;
+      do{
+        out += '*'.repeat(i) + (i<linhas? '\n' : '');
+        i++;
+      } while(i<=linhas);
+      showResult(out || '(nenhuma linha)');
+    }
+
+    /* ============================
+       LISTA 05 — for (1..15)
+       ============================ */
+    function l5_ex1(){ let out=''; for(let i=1;i<=20;i++) out += i + (i<20? ', ':''); showResult(out); }
+    function l5_ex2(){ let out=''; for(let i=1;i<=50;i++) if(i%2===0) out+=i+' '; showResult(out); }
+    function l5_ex3(){ const n=Number(prompt('Número para tabuada:')); let out=''; for(let i=1;i<=10;i++) out+=`${n} x ${i} = ${n*i}\n`; showResult(out); }
+    function l5_ex4(){ let s=0; for(let i=1;i<=100;i++) s+=i; showResult(`Soma 1..100 = ${s}`); }
+    function l5_ex5(){ let s=0; for(let i=1;i<=200;i++) if(i%2===0) s+=i; showResult(`Soma pares 1..200 = ${s}`); }
+    function l5_ex6(){ let maior=-Infinity, menor=Infinity; for(let i=0;i<10;i++){ const n=Number(prompt(`Digite o ${i+1}º inteiro:`)); if(n>maior) maior=n; if(n<menor) menor=n; } showResult(`Maior: ${maior}\nMenor: ${menor}`); }
+    function l5_ex7(){ let s=0; for(let i=0;i<5;i++){ s+=Number(prompt(`Digite o ${i+1}º número:`)); } showResult(`Média = ${(s/5).toFixed(2)}`); }
+    function l5_ex8(){ let a=0,b=1,out=''; for(let i=1;i<=10;i++){ out += a + (i<10? ', ':''); const t=a+b; a=b; b=t; } showResult(out); }
+    function l5_ex9(){ const N=Math.max(0,Math.trunc(Number(prompt('Mostrar de 1 até N. Digite N:')))); let out=''; for(let i=1;i<=N;i++) out += i + (i<N? ', ':''); showResult(out || '(nenhum)'); }
+    function l5_ex10(){ let out=''; for(let i=100;i<=200;i++) if(i%2!==0) out += i + ' '; showResult(out); }
+    function l5_ex11(){ let cont=0; for(let i=0;i<10;i++){ const idade=Number(prompt(`Idade ${i+1}:`)); if(idade>=18) cont++; } showResult(`Maiores de idade: ${cont}`); }
+    function l5_ex12(){ let n=Math.trunc(Number(prompt('Número para fatorial:'))); if(n<0){showResult('Fatorial não definido para negativos');return;} let f=1; for(let i=2;i<=n;i++) f*=i; showResult(`${n}! = ${f}`); }
+    function l5_ex13(){ const N=Math.max(0,Math.trunc(Number(prompt('Somar múltiplos de 3 até N. Digite N:')))); let soma=0; for(let i=1;i<=N;i++) if(i%3===0) soma+=i; showResult(`Soma múltiplos de 3 até ${N} = ${soma}`); }
+    function l5_ex14(){ const nomes=[]; for(let i=0;i<5;i++){ nomes.push(prompt(`Nome ${i+1}:`)); } showResult('Invertido:\\n'+nomes.reverse().join('\\n')); }
+    function l5_ex15(){ const linhas=Math.max(0,Math.trunc(Number(prompt('Altura do triângulo (n linhas):')))); let out=''; for(let i=1;i<=linhas;i++){ out += '*'.repeat(i) + (i<linhas? '\\n':''); } showResult(out || '(nenhuma linha)'); }
+
+    // Fim
+  </script>
+</body>
+</html>
